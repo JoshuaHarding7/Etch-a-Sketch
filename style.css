@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #111;
+  color: #eee;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.toolbar {
+  padding: 12px 16px;
+  background: #1b1b1b;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+button {
+  cursor: pointer;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+/* The grid must always fit this square “stage” (e.g., 960px) */
+.grid-stage {
+  width: 960px;
+  height: 960px;
+  background: #181818;
+  border: 1px solid #2a2a2a;
+}
+
+/* Flex layout for the grid */
+.grid-stage {
+  display: flex;
+  flex-wrap: wrap;              /* lets items wrap to next “row” */
+  --cells-per-row: 16;          /* default; JS will overwrite */
+}
+
+.cell {
+  flex: 0 0 calc(100% / var(--cells-per-row));
+  aspect-ratio: 1 / 1;
+  background: #333;         /* slightly lighter */
+  border: 1px solid #222;   /* thin border so you can see the grid */
+}
+
